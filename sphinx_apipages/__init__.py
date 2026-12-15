@@ -44,7 +44,7 @@ def setup(app: sphinx.application.Sphinx):
     # Connect events
     app.connect("config-inited", config_inited)
 
-    return {"version": __version__, "parallel_read_safe": False}
+    return {"version": __version__, "parallel_read_safe": True}
 
 
 # ===== SPHINX EXTENSION FUNCTIONS ========================================
