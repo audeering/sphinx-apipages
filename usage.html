@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
   <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <link rel="stylesheet" href="_static/css/audeering.css" type="text/css" />
+  <link rel="stylesheet" href="_static/sphinx_autodoc_typehints.css" type="text/css" />
   <link rel="stylesheet" href="_static/copybutton.css" type="text/css" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -66,7 +67,7 @@
             
             
               <div class="version">
-                v0.2.0
+                v0.3.0
               </div>
             
           
@@ -151,7 +152,7 @@
 add</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span>
     <span class="c1"># ...</span>
-    <span class="s2">&quot;sphinx_apipages&quot;</span><span class="p">,</span>
+    <span class="s2">"sphinx_apipages"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -220,12 +221,12 @@ by <code class="docutils literal notranslate"><span class="pre">hidden_methods</
 
 {% block methods %}
 {%- for item in (all_methods + attributes)|sort %}
-    {%- if not item.startswith(&#39;_&#39;) or item in hidden_methods %}
+    {%- if not item.startswith('_') or item in hidden_methods %}
         {%- if item in all_methods %}
-{{ (item + &#39;()&#39;) | escape | underline(line=&#39;-&#39;) }}
+{{ (item + '()') | escape | underline(line='-') }}
 <span class="p">..</span> <span class="ow">automethod</span><span class="p">::</span> {{ name }}.{{ item }}
         {%- elif item in attributes %}
-{{ item | escape | underline(line=&#39;-&#39;) }}
+{{ item | escape | underline(line='-') }}
 <span class="p">..</span> <span class="ow">autoattribute</span><span class="p">::</span> {{ name }}.{{ item }}
         {%- endif %}
     {% endif %}
@@ -234,7 +235,7 @@ by <code class="docutils literal notranslate"><span class="pre">hidden_methods</
 </pre></div>
 </div>
 <p>The default template for functions is <code class="docutils literal notranslate"><span class="pre">autosummary/function.rst</span></code>:</p>
-<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span>{{ (name + &#39;()&#39;) | escape | underline}}
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span>{{ (name + '()') | escape | underline}}
 
 <span class="p">..</span> <span class="ow">currentmodule</span><span class="p">::</span> {{ module }}
 
@@ -275,7 +276,7 @@ by <code class="docutils literal notranslate"><span class="pre">hidden_methods</
         
         
         
-          Built with <a href="https://www.sphinx-doc.org">Sphinx</a> on 2026/04/15 using the <a href="https://github.com/audeering/sphinx-audeering-theme/">audEERING theme</a>
+          Built with <a href="https://www.sphinx-doc.org">Sphinx</a> on 2026/12/15 using the <a href="https://github.com/audeering/sphinx-audeering-theme/">audEERING theme</a>
         
     </p>
   </div>
@@ -308,8 +309,8 @@ by <code class="docutils literal notranslate"><span class="pre">hidden_methods</
     
       <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
         <script src="_static/documentation_options.js?v=5929fcd5"></script>
-        <script src="_static/doctools.js?v=9bcbadda"></script>
-        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/doctools.js?v=fd6eb6e6"></script>
+        <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script src="_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="_static/copybutton.js?v=e57ba844"></script>
     

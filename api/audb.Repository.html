@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
   <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
   <link rel="stylesheet" href="../_static/css/audeering.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/sphinx_autodoc_typehints.css" type="text/css" />
   <link rel="stylesheet" href="../_static/copybutton.css" type="text/css" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -66,7 +67,7 @@
             
             
               <div class="version">
-                v0.2.0
+                v0.3.0
               </div>
             
           
@@ -157,7 +158,7 @@
 <h1>Repository<a class="headerlink" href="#repository" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="audb.Repository">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">audb.</span></span><span class="sig-name descname"><span class="pre">Repository</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/audb/core/repository.html#Repository"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#audb.Repository" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">audb.</span></span><span class="sig-name descname"><span class="pre">Repository</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/audb/core/repository.html#Repository"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#audb.Repository" title="Link to this definition">¶</a></dt>
 <dd><p>Repository object.</p>
 <p>It stores all information
 needed to address a repository:
@@ -178,8 +179,8 @@ to access the repository.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Repository</span><span class="p">(</span><span class="s2">&quot;data-local&quot;</span><span class="p">,</span> <span class="s2">&quot;/data&quot;</span><span class="p">,</span> <span class="s2">&quot;file-system&quot;</span><span class="p">)</span>
-<span class="go">Repository(&#39;data-local&#39;, &#39;/data&#39;, &#39;file-system&#39;)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Repository</span><span class="p">(</span><span class="s2">"data-local"</span><span class="p">,</span> <span class="s2">"/data"</span><span class="p">,</span> <span class="s2">"file-system"</span><span class="p">)</span>
+<span class="go">Repository('data-local', '/data', 'file-system')</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -197,12 +198,10 @@ to access the repository.</p>
 <h2>backend_registry<a class="headerlink" href="#backend-registry" title="Link to this heading">¶</a></h2>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="audb.Repository.backend_registry">
-<span class="sig-prename descclassname"><span class="pre">Repository.</span></span><span class="sig-name descname"><span class="pre">backend_registry</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'artifactory':</span> <span class="pre">&lt;class</span> <span class="pre">'audbackend.core.backend.artifactory.Artifactory'&gt;,</span> <span class="pre">'file-system':</span> <span class="pre">&lt;class</span> <span class="pre">'audbackend.core.backend.filesystem.FileSystem'&gt;,</span> <span class="pre">'minio':</span> <span class="pre">&lt;class</span> <span class="pre">'audbackend.core.backend.minio.Minio'&gt;,</span> <span class="pre">'s3':</span> <span class="pre">&lt;class</span> <span class="pre">'audbackend.core.backend.minio.Minio'&gt;}</span></em><a class="headerlink" href="#audb.Repository.backend_registry" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">Repository.</span></span><span class="sig-name descname"><span class="pre">backend_registry</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'file-system':</span> <span class="pre">&lt;class</span> <span class="pre">'audbackend.core.backend.filesystem.FileSystem'&gt;,</span> <span class="pre">'minio':</span> <span class="pre">&lt;class</span> <span class="pre">'audbackend.core.backend.minio.Minio'&gt;,</span> <span class="pre">'s3':</span> <span class="pre">&lt;class</span> <span class="pre">'audbackend.core.backend.minio.Minio'&gt;}</span></span><a class="headerlink" href="#audb.Repository.backend_registry" title="Link to this definition">¶</a></dt>
 <dd><p>Backend registry.</p>
 <p>Holds mapping between registered backend names,
-and their corresponding backend classes.
-The <code class="docutils literal notranslate"><span class="pre">&quot;artifactory&quot;</span></code> backend is currently not available
-under Python &gt;=3.13.</p>
+and their corresponding backend classes.</p>
 </dd></dl>
 
 </section>
@@ -224,19 +223,6 @@ with the following structure on the backend
 <span class="n">emodb</span><span class="o">/</span><span class="n">meta</span><span class="o">/</span><span class="mf">1.0.0</span><span class="o">/...</span>           <span class="o">&lt;--</span> <span class="n">tables</span>
 </pre></div>
 </div>
-<p>When <a class="reference internal" href="#audb.Repository.backend" title="audb.Repository.backend"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Repository.backend</span></code></a> equals <code class="docutils literal notranslate"><span class="pre">artifactory</span></code>,
-it wraps an <code class="xref py py-class docutils literal notranslate"><span class="pre">audbackend.interface.Maven</span></code> interface
-around it.
-The files will then be stored
-with the following structure on the Artifactory backend
-(shown by the example of version 1.0.0 of the emodb dataset):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">emodb</span><span class="o">/</span><span class="n">db</span><span class="o">/</span><span class="mf">1.0.0</span><span class="o">/</span><span class="n">db</span><span class="o">-</span><span class="mf">1.0.0</span><span class="o">.</span><span class="n">yaml</span>   <span class="o">&lt;--</span> <span class="n">header</span>
-<span class="n">emodb</span><span class="o">/</span><span class="n">db</span><span class="o">/</span><span class="mf">1.0.0</span><span class="o">/</span><span class="n">db</span><span class="o">-</span><span class="mf">1.0.0</span><span class="o">.</span><span class="n">zip</span>    <span class="o">&lt;--</span> <span class="n">dependency</span> <span class="n">table</span>
-<span class="n">emodb</span><span class="o">/</span><span class="n">attachment</span><span class="o">/.../</span><span class="mf">1.0.0</span><span class="o">/...</span> <span class="o">&lt;--</span> <span class="n">attachments</span>
-<span class="n">emodb</span><span class="o">/</span><span class="n">media</span><span class="o">/.../</span><span class="mf">1.0.0</span><span class="o">/...</span>      <span class="o">&lt;--</span> <span class="n">media</span> <span class="n">files</span>
-<span class="n">emodb</span><span class="o">/</span><span class="n">meta</span><span class="o">/.../</span><span class="mf">1.0.0</span><span class="o">/...</span>       <span class="o">&lt;--</span> <span class="n">tables</span>
-</pre></div>
-</div>
 <p>The returned backend instance
 has not yet established a connection to the backend.
 To establish a connection,
@@ -252,10 +238,7 @@ of the returned backend interface.</p>
 <dd class="field-even"><p>interface to repository</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>ValueError</strong> – if an artifactory backend is requested in Python&gt;=3.13</p></li>
-<li><p><strong>ValueError</strong> – if a non-supported backend is requested</p></li>
-</ul>
+<dd class="field-odd"><p><strong>ValueError</strong> – if a non-supported backend is requested</p>
 </dd>
 </dl>
 </dd></dl>
@@ -283,7 +266,7 @@ of the returned backend interface.</p>
 <h2>register()<a class="headerlink" href="#register" title="Link to this heading">¶</a></h2>
 <dl class="py method">
 <dt class="sig sig-object py" id="audb.Repository.register">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">Repository.</span></span><span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">backend_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend_class</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/audb/core/repository.html#Repository.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#audb.Repository.register" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Repository.</span></span><span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">backend_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend_class</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/audb/core/repository.html#Repository.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#audb.Repository.register" title="Link to this definition">¶</a></dt>
 <dd><p>Register backend class.</p>
 <p>Adds an entry to the dictionary
 stored in the class variable <a class="reference internal" href="#audb.Repository.backend_registry" title="audb.Repository.backend_registry"><code class="xref py py-data docutils literal notranslate"><span class="pre">Repository.backend_registry</span></code></a>,
@@ -302,7 +285,7 @@ e.g. <code class="docutils literal notranslate"><span class="pre">&quot;audbacke
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">audbackend</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">audb</span><span class="o">.</span><span class="n">Repository</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">&quot;file-system&quot;</span><span class="p">,</span> <span class="n">audbackend</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">FileSystem</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">audb</span><span class="o">.</span><span class="n">Repository</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"file-system"</span><span class="p">,</span> <span class="n">audbackend</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">FileSystem</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -333,7 +316,7 @@ e.g. <code class="docutils literal notranslate"><span class="pre">&quot;audbacke
         
         
         
-          Built with <a href="https://www.sphinx-doc.org">Sphinx</a> on 2026/04/15 using the <a href="https://github.com/audeering/sphinx-audeering-theme/">audEERING theme</a>
+          Built with <a href="https://www.sphinx-doc.org">Sphinx</a> on 2026/12/15 using the <a href="https://github.com/audeering/sphinx-audeering-theme/">audEERING theme</a>
         
     </p>
   </div>
@@ -366,8 +349,8 @@ e.g. <code class="docutils literal notranslate"><span class="pre">&quot;audbacke
     
       <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
         <script src="../_static/documentation_options.js?v=5929fcd5"></script>
-        <script src="../_static/doctools.js?v=9bcbadda"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+        <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../_static/copybutton.js?v=e57ba844"></script>
     
