@@ -7,6 +7,14 @@ The format is based on `Keep a Changelog`_,
 and this project adheres to `Semantic Versioning`_.
 
 
+Version 0.3.0 (2026-12-15)
+--------------------------
+
+* Added: support for Python 3.15
+* Changed: mark extension as parallel read safe
+* Removed: support for Python 3.10
+
+
 Version 0.2.0 (2026-04-15)
 --------------------------
 
